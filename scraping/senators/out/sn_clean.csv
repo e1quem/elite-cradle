@@ -433,7 +433,7 @@ Robert Chevalier;senat;1899;Not found;foreign;foreign;foreign;;;
 Paul Chevallier;senat;1899;Not found;foreign;foreign;foreign;;;
 Jacqueline Chevé;senat;1961;Merdrignac;22;Côtes-d'Armor;Bretagne;48.197535;-2.400334;0.94
 Jean-Pierre Chevènement;senat;1939;Belfort;972;Martinique;;14.647746;-61.004454;0.963
-Guillaume Chevrollier;senat;1974;Château-Gontier;72;Sarthe;Pays de la Loire;47.763979;0.39835;0.938
+Guillaume Chevrollier;senat;1974;Château-Gontier;53;Mayenne;Pays de la Loire;47.819956;-0.694321;0.857
 Roger Chinaud;senat;1934;Paris 18;75;Paris;Île-de-France;48.8870221;2.3478318;0.701
 Jacques Chiron;senat;1949;Unknown;foreign;foreign;foreign;;;
 Bernard Chochoy;senat;1908;Nielles-lès-Bléquin;62;Pas-de-Calais;Hauts-de-France;50.675821;2.043387;0.935
@@ -712,7 +712,7 @@ Hubert Durand-Chastel;senat;1918;La Charité-sur-Loire;58;Nièvre;Bourgogne-Fran
 Nicole Duranton;senat;1958;Breteuil;27;Eure;Normandie;48.813034;0.899931;0.942
 Guy Durbec;senat;1942;Ollioules;83;Var;Provence-Alpes-Côte d'Azur;43.134973;5.853916;0.948
 Emile Durieux;senat;1905;Not found;foreign;foreign;foreign;;;
-Odette Duriez;senat;1948;Merville;56;Morbihan;Bretagne;47.7309;-3.04089;0.949
+Odette Duriez;senat;1948;Merville;59;Nord;Hauts-de-France;50.648306;2.635739;0.946
 André Duromea;senat;1917;Le Havre;76;Seine-Maritime;Normandie;49.507345;0.129995;0.959
 Aymeric Durox;senat;1985;Paris 14;75;Paris;Île-de-France;48.83161926269531;2.3244473934173584;0.867
 Josette Durrieu;senat;1937;Mazères-de-Neste;65;Hautes-Pyrénées;Occitanie;43.076367;0.539334;0.931
@@ -757,7 +757,7 @@ Sébastien Fagnen;senat;1987;Cherbourg;50;Manche;Normandie;49.628684;-1.63324;0.
 Jules Faigt;senat;1916;Béziers;34;Hérault;Occitanie;43.343264;3.233465;0.955
 Hubert Falco;senat;1947;Pignans;83;Var;Provence-Alpes-Côte d'Azur;43.304456;6.241356;0.943
 Daniel Fargeot;senat;1958;Unknown;foreign;foreign;foreign;;;
-Jacqueline Farreyrol;senat;1939;Saint-Louis;44;Loire-Atlantique;Pays de la Loire;47.496993;-1.31594;0.956
+Jacqueline Farreyrol;senat;1939;Saint-Louis;974;La Réunion;;-21.249177;55.423795;0.954
 Pierre Fastinger;senat;1916;Fontoy;57;Moselle;Grand Est;49.351808;6.000016;0.941
 Léon Fatous;senat;1926;Dainville;28;Eure-et-Loir;Centre-Val de Loire;48.47584;1.481107;0.947
 Pierre Fauchon;senat;1929;Avranches;50;Manche;Normandie;48.677533;-1.345193;0.946
@@ -877,7 +877,7 @@ Hervé Gillé;senat;1960;Unknown;foreign;foreign;foreign;;;
 Bruno Gilles;senat;1960;Marseille;13;Bouches-du-Rhône;Provence-Alpes-Côte d'Azur;43.282;5.405;0.966
 Dominique Gillot;senat;1949;Conflans-Sainte-Honorine;78;Yvelines;Île-de-France;49.000025;2.099679;0.952
 Jacques Gillot;senat;1948;Le Gosier;971;Guadeloupe;;16.229731;-61.472339;0.951
-Jordi Ginesta;senat;1942;Not found;foreign;foreign;foreign;;;
+Jordi Ginesta;senat;1942;Saint-Raphaël;83;Var;Provence-Alpes-Côte d'Azur;43.442676;6.849913;0.952
 Charles Ginésy;senat;1922;Guillaumes;6;Alpes-Maritimes;Provence-Alpes-Côte d'Azur;44.088673;6.85753;0.933
 Georges Ginoux;senat;1933;Anvers;87;Haute-Vienne;Nouvelle-Aquitaine;45.746698;0.83742;0.941
 Annick Girardin;senat;1964;Saint-Malo;56;Morbihan;Bretagne;47.93902;-2.41155;0.953
@@ -1511,7 +1511,7 @@ Paul Pelleray;senat;1899;Not found;foreign;foreign;foreign;;;
 Charles Pelletier;senat;1927;Reims;51;Marne;Grand Est;49.250948;4.055595;0.959
 Jacques Pelletier;senat;1929;Not found;foreign;foreign;foreign;;;
 Cyril Pellevat;senat;1981;Annemasse;74;Haute-Savoie;Auvergne-Rhône-Alpes;46.189327;6.243054;0.952
-Philippe Pemezec;senat;1955;Granville;56;Morbihan;Bretagne;47.799428;-2.15447;0.952
+Philippe Pemezec;senat;1955;Granville;50;Manche;Normandie;48.83071;-1.57398;0.947
 Albert Pen;senat;1931;Dartmouth;foreign;foreign;foreign;;;
 Guy Penne;senat;1925;Bondy;93;Seine-Saint-Denis;Île-de-France;48.903653;2.48526;0.953
 Jean Pépin;senat;1939;Villefranche-sur-Saône;69;Rhône;Auvergne-Rhône-Alpes;45.985089;4.724382;0.952
@@ -1520,7 +1520,7 @@ Lucien Perdereau;senat;1900;Bricy;45;Loiret;Centre-Val de Loire;47.999838;1.7795
 Jean Peridier;senat;1909;Not found;foreign;foreign;foreign;;;
 Rolande Perlican;senat;1931;Le Pré-Saint-Gervais;93;Seine-Saint-Denis;Île-de-France;48.884145;2.405377;0.948
 Clément Pernot;senat;1961;Champagnole;39;Jura;Bourgogne-Franche-Comté;46.745056;5.908348;0.945
-Marie-Françoise Perol-Dumont;senat;1952;Not found;foreign;foreign;foreign;;;
+Marie-Françoise Perol-Dumont;senat;1952;Nedde;87;Haute-Vienne;Nouvelle-Aquitaine;45.719672;1.832665;0.932
 Raoul Perpere;senat;1907;Not found;foreign;foreign;foreign;;;
 Louis Perrein;senat;1917;Bordeaux;33;Gironde;Nouvelle-Aquitaine;44.851897;-0.587877;0.961
 Cédric Perrin;senat;1974;Belfort;972;Martinique;;14.647746;-61.004454;0.963
@@ -1672,7 +1672,7 @@ Stéphanie Riocreux;senat;1966;Unknown;foreign;foreign;foreign;;;
 Yves Rispat;senat;1931;Capdenac-Gare;12;Aveyron;Occitanie;44.559867;2.071433;0.942
 Eugène Ritzenthaler;senat;1906;Holtzwihr;68;Haut-Rhin;Grand Est;48.085296;7.363986;0.696
 Évelyne Rivollier;senat;1958;Unknown;foreign;foreign;foreign;;;
-Didier Robert;senat;1964;Saint-Pierre;57;Moselle;Grand Est;49.354253;6.146778;0.965
+Didier Robert;senat;1964;Saint-Pierre;974;La Réunion;;-21.307722;55.491803;0.956
 Guy Robert;senat;1921;Brux;86;Vienne;Nouvelle-Aquitaine;46.244715;0.199816;0.934
 Jean-Jacques Robert;senat;1924;Marseille;13;Bouches-du-Rhône;Provence-Alpes-Côte d'Azur;43.282;5.405;0.966
 Paul Robert;senat;1912;Not found;foreign;foreign;foreign;;;
@@ -1906,7 +1906,7 @@ Robert Vignon;senat;1910;Constantine;85;Vendée;Pays de la Loire;46.83879;-1.467
 Robert-Paul Vigouroux;senat;1923;Paris 15;75;Paris;Île-de-France;48.84374237060547;2.2927637100219727;0.869
 Yves Villard;senat;1901;Graçay;18;Cher;Centre-Val de Loire;47.141802;1.844841;0.937
 Raymond Villatte;senat;1912;Tours;37;Indre-et-Loire;Centre-Val de Loire;47.395476;0.695848;0.958
-André Villiers;senat;1954;Avallon;45;Loiret;Centre-Val de Loire;47.946724;3.016988;0.946
+André Villiers;senat;1954;Avallon;89;Yonne;Bourgogne-Franche-Comté;47.484856;3.917279;0.944
 Maurice Vincent;senat;1955;Not found;foreign;foreign;foreign;;;
 Serge Vinçon;senat;1949;Bourges;9;Ariège;Occitanie;42.962755;1.861999;0.954
 Louis Virapoulle;senat;1934;Not found;foreign;foreign;foreign;;;

@@ -12,7 +12,6 @@ import socket
 import time
 
 # Network config
-utils.force_ipv4()
 base_path = Path("~/EliteCradle").expanduser()
 
 def format_name(name):
@@ -69,8 +68,8 @@ def extract_exec(driver, url):
 
 
 def main():
-    input_file = base_path / "fetch/executives/src/cac_list.txt"
-    output_file = base_path / "fetch/executives/interim/execs.csv"
+    input_file = base_path / "scraping/executives/src/cac_list.txt"
+    output_file = base_path / "scraping/executives/interim/execs.csv"
 
     # Navigator config
     options = uc.ChromeOptions()

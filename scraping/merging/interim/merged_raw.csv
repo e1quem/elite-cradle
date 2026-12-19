@@ -485,7 +485,7 @@ André Vantomme,1948,senat,Bondues,Nord,59,Hauts-de-France,50.705404,3.100737
 André Vauchez,1939,parliament,Arinthod,Jura,39,Bourgogne-Franche-Comté,46.395619,5.571176
 André Vauchez (historien),1938,scholar,Thionville,Moselle,57,Grand Est,49.370681,6.150548
 André Vidal,1908,parliament,Foreign,foreign,foreign,foreign,,
-André Villiers,1954,senat,Avallon,Loiret,89,Centre-Val de Loire,47.946724,3.016988
+André Villiers,1954,senat,Avallon,Yonne,89,Bourgogne-Franche-Comté,47.484856,3.917279
 André Voisin,1918,senat,Not found,foreign,foreign,foreign,,
 André Vézinhet,1939,senat,Rodez,Aveyron,12,Occitanie,44.359272,2.566732
 André Wojciechowski,1956,parliament,Crehange,Moselle,57,Grand Est,49.060453,6.579597
@@ -1710,7 +1710,7 @@ Didier Parakian,1964,parliament,Marseille,Bouches-du-Rhône,13,Provence-Alpes-C�
 Didier Paris,1954,parliament,Paris,Paris,75,Île-de-France,48.854446,2.33678
 Didier Quentin,1946,parliament,Royan,Charente-Maritime,17,Nouvelle-Aquitaine,45.627485,-1.031123
 Didier Rambaud,1959,senat,Grenoble,Isère,38,Auvergne-Rhône-Alpes,45.182828,5.724369
-Didier Robert,1964,senat,Saint-pierre,Moselle,974,Grand Est,49.354253,6.146778
+Didier Robert,1964,senat,Saint-pierre,La Réunion,974,La Réunion,-21.307722,55.491803
 Didier Roux,1955,college_de_france,Neuilly-sur-seine,Hauts-de-Seine,92,Île-de-France,48.886191,2.265869
 Didier Truchot,1946,executiveBIS,Boulogne-billancourt,Hauts-de-Seine,92,Île-de-France,48.837799,2.243202
 "Didier, Georges Arnal",1961,parliament,Riom-es-montagne,Cantal,15,Auvergne-Rhône-Alpes,45.285603,2.659478
@@ -2666,7 +2666,7 @@ Guillaume Bachelay,1974,parliament,Elbeuf-sur-seine,Seine-Maritime,76,Normandie,
 Guillaume Bigot,1969,parliament,Paris,Paris,75,Île-de-France,48.825944,2.385147
 Guillaume Cairou,1973,executiveBIS,Meulan,Yvelines,78,Île-de-France,49.00784,1.917929
 Guillaume Cerutti,1966,executiveBIS,La ciotat,Bouches-du-Rhône,13,Provence-Alpes-Côte d'Azur,43.189161,5.626161
-Guillaume Chevrollier,1974,senat,Chateau-gontier,Sarthe,53,Pays de la Loire,47.763979,0.39835
+Guillaume Chevrollier,1974,senat,Chateau-gontier,Mayenne,53,Pays de la Loire,47.819956,-0.694321
 Guillaume Chiche,1986,parliament,Niort,Deux-Sèvres,79,Nouvelle-Aquitaine,46.359227,-0.466111
 Guillaume Faury,1968,executive,Cherbourg,Manche,50,Normandie,49.628684,-1.63324
 Guillaume Florquin,1993,parliament,Roncq,Nord,59,Hauts-de-France,50.744651,3.117107
@@ -3155,7 +3155,7 @@ Jacqueline Chevé,1961,senat,Merdrignac,Côtes-d'Armor,22,Bretagne,48.197535,-2.
 Jacqueline Chonavel,1924,parliament,Paris 5,Paris,75,Île-de-France,48.8465576171875,2.3515963554382324
 Jacqueline Dubois,1957,parliament,Frejus,Var,83,Provence-Alpes-Côte d'Azur,43.445657,6.770515
 Jacqueline Eustache-Brinio,1956,senat,Houilles,Yvelines,78,Île-de-France,48.926572,2.186545
-Jacqueline Farreyrol,1939,senat,Saint-louis,Loire-Atlantique,974,Pays de la Loire,47.496993,-1.31594
+Jacqueline Farreyrol,1939,senat,Saint-louis,La Réunion,974,La Réunion,-21.249177,55.423795
 Jacqueline Fraysse,1947,parliament,Paris 12,Paris,75,Île-de-France,48.836666107177734,2.403441905975342
 Jacqueline Fraysse-Cazalis,1947,senat,Paris 12,Paris,75,Île-de-France,48.836666107177734,2.403441905975342
 Jacqueline Gourault,1950,minister,Montoire-sur-le-loir,Loir-et-Cher,41,Centre-Val de Loire,47.762834,0.848476
@@ -4327,7 +4327,7 @@ Jon Elster,1940,college_de_france,Oslo,Saône-et-Loire,71,Bourgogne-Franche-Comt
 Jonas Tahuaitu,1944,parliament,Papearii,foreign,foreign,foreign,,
 Jonathan Gery,1986,parliament,Aubenas,Ardèche,7,Auvergne-Rhône-Alpes,44.625582,4.394276
 Jordan Guitton,1995,parliament,Troyes,Aube,10,Grand Est,48.292817,4.075149
-Jordi Ginesta,1942,senat,Not found,foreign,foreign,foreign,,
+Jordi Ginesta,1942,senat,Saint-raphael,Var,83,Provence-Alpes-Côte d'Azur,43.442676,6.849913
 Joris Hébrard,1982,parliament,Avignon,Vaucluse,84,Provence-Alpes-Côte d'Azur,43.936345,4.848861
 Jorys Bovet,1993,parliament,Saint-martin-d’heres,Isère,38,Auvergne-Rhône-Alpes,45.178442,5.763219
 Joseph Beaujannot,1899,senat,Not found,foreign,foreign,foreign,,
@@ -5070,8 +5070,8 @@ Marie-France de Rose,1943,senat,Evreux,Eure,27,Normandie,49.020599,1.146898
 Marie-Françoise Bechtel,1946,parliament,Coarraze,Alpes-Maritimes,6,Provence-Alpes-Côte d'Azur,43.857392,7.296767
 Marie-Françoise Clergeau,1948,parliament,Nantes,Haute-Corse,2B,Corse,42.416792,9.401799
 Marie-Françoise Gaouyer,1949,senat,Unknown,foreign,foreign,foreign,,
-Marie-Françoise Perol-Dumont,1952,senat,Not found,foreign,foreign,foreign,,
-Marie-Françoise Pérol-Dumont,1952,parliament,Nedde,Haute-Vienne,87,Nouvelle-Aquitaine,45.729171,1.834193
+Marie-Françoise Perol-Dumont,1952,senat,Nedde,Haute-Vienne,87,Nouvelle-Aquitaine,45.719672,1.832665
+Marie-Françoise Pérol-Dumont,1952,parliament,Nedde,Haute-Vienne,87,Nouvelle-Aquitaine,45.719672,1.832665
 Marie-George Buffet,1949,parliament,Sceaux,Var,83,Provence-Alpes-Côte d'Azur,43.468215,5.874292
 Marie-Georges Buffet,1949,minister,Sceaux,Var,83,Provence-Alpes-Côte d'Azur,43.468215,5.874292
 Marie-Hélène Amiable,1960,parliament,Paris 11,Paris,75,Île-de-France,48.86030960083008,2.3786137104034424
@@ -5761,7 +5761,7 @@ Nuihau Laurey,1964,senat,Papeete,Polynésie française,987,,-17.546787,-149.5623
 Octave Bajeux,1914,senat,Radinghem-en-weppes,Nord,59,Hauts-de-France,50.627924,2.898191
 Océane Godard,1982,parliament,Sens,Yonne,89,Bourgogne-Franche-Comté,48.199466,3.275391
 Odette Casanova,1936,parliament,Hyeres,Var,83,Provence-Alpes-Côte d'Azur,43.116731,6.20255
-Odette Duriez,1948,senat,Merville,Morbihan,56,Bretagne,47.7309,-3.04089
+Odette Duriez,1948,senat,Merville,Nord,59,Hauts-de-France,50.648306,2.635739
 Odette Grzegrzulka,1947,parliament,Paris 13,Paris,75,Île-de-France,48.836666107177734,2.403441905975342
 Odette Herviaux,1948,senat,Brest,Finistère,29,Bretagne,48.406435,-4.497736
 Odette Launay,1909,parliament,Neuilly-sur-seine,Hauts-de-Seine,92,Île-de-France,48.886191,2.265869
@@ -6201,7 +6201,7 @@ Philippe Noguès,1955,parliament,Malestroit,Morbihan,56,Bretagne,47.8078,-2.3867
 Philippe Nozières,1932,college_de_france,Paris 16,Paris,75,Île-de-France,48.86101150512695,2.2834136486053467
 Philippe Palazzi,1971,executive,Aix-en-provence,Bouches-du-Rhône,13,Provence-Alpes-Côte d'Azur,43.541369,5.406124
 Philippe Paul,1965,senat,Douarnenez,Finistère,29,Bretagne,48.082744,-4.325157
-Philippe Pemezec,1955,senat,Granville,Morbihan,50,Bretagne,47.799428,-2.15447
+Philippe Pemezec,1955,senat,Granville,Manche,50,Normandie,48.83071,-1.57398
 Philippe Petitcolin,1952,executive,Saint-mihiel,Meuse,55,Grand Est,48.891687,5.542342
 Philippe Plisson,1951,parliament,Cauderan,Gironde,33,Nouvelle-Aquitaine,44.850558,-0.627054
 Philippe Pontet,1942,parliament,Dijon,Côte-d'Or,21,Bourgogne-Franche-Comté,47.333266,5.036507

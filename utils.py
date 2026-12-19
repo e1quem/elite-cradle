@@ -8,15 +8,6 @@ import socket
 import time
 import re
 
-# Config for connection issues
-def force_ipv4():
-    old_getaddrinfo = socket.getaddrinfo
-    def new_getaddrinfo(*args, **kwargs):
-        responses = old_getaddrinfo(*args, **kwargs)
-        return [r for r in responses if r[0] == socket.AF_INET]
-    socket.getaddrinfo = new_getaddrinfo
-force_ipv4()
-
 # Using data.gouv.fr API to obtain GPS localisation, dept number and region of each pob
 def finding_geo(pob):
     # Cleaning empty values

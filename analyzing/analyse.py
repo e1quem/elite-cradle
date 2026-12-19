@@ -17,12 +17,12 @@ base_path = Path("~/EliteCradle").expanduser()
 
 ##### 1. DATA SOURCES #####
 
-df = pd.read_csv(base_path / "fetch/merging/out/merged_clean.csv", sep=None, engine='python')
+df = pd.read_csv(base_path / "scraping/merging/out/merged_clean.csv", sep=None, engine='python')
 
 # Demographic and economic sources
-df_city   = pd.read_csv(base_path / "analysis/processed/analysis_city.csv",       sep=None, engine='python')
-df_dept   = pd.read_csv(base_path / "analysis/processed/analysis_department.csv", sep=None, engine='python')
-df_region = pd.read_csv(base_path / "analysis/processed/analysis_region.csv",     sep=None, engine='python')
+df_city   = pd.read_csv(base_path / "analyzing/processed/analyzing_city.csv",       sep=None, engine='python')
+df_dept   = pd.read_csv(base_path / "analyzing/processed/analyzing_department.csv", sep=None, engine='python')
+df_region = pd.read_csv(base_path / "analyzing/processed/analyzing_region.csv",     sep=None, engine='python')
 
 
 # Creating df_city_merged : summing all Paris personalities in the Paris line
@@ -60,7 +60,7 @@ ECO_REGION = ['expo_demog', 'activity_rate', 'colleges', 'lycees_pro', 'lycees_g
 # BAR CHARTS
 POLITICS_STACKS = ['parliament', 'senat', 'minister', 'president']
 GLOBAL_STACKS = ['parliament', 'senat', 'minister', 'executive', 'scholar', 'president']
-OUTPUT_DIR = base_path / "analysis/out"
+OUTPUT_DIR = base_path / "analyzing/out"
 REG_OUTPUT_DIR = os.path.join(OUTPUT_DIR, "regressions")
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['Helvetica', 'Arial']
@@ -335,7 +335,7 @@ def heatmap_correlation(df, level_name, groups, eco_vars):
     ax.tick_params(axis='both', length=0)
 
     plt.tight_layout()
-    path = base_path / f"analysis/out/correlation_{level_name.lower().replace(' ', '_')}.png"
+    path = base_path / f"analyzing/out/correlation_{level_name.lower().replace(' ', '_')}.png"
     fig.savefig(path, dpi=300, bbox_inches='tight')
     plt.close()
     print(f"  Saved: {path}")

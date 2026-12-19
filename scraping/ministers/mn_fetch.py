@@ -10,17 +10,13 @@ import socket
 import re
 
 base_path = Path("~/EliteCradle").expanduser()
-
 # Network config
-utils.force_ipv4()
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
-FRANCE_CHECK_CACHE = {}
 
-keywords = ["recherche", "chercheuse", "chercheur", "intellectuel", "professeur", "scientifique", "académie", "université", "thèse", "doctorat", "collège de france", "Collège de France", "universitaire", "biologiste", "physicien", "mathématicien", "chimiste", "sociologue", "historien", "économiste"]
-suffixes = ["", "_(universitaire)", "_(scientifique)", "_(chercheur)", "_(professeur)", "_(personnalité_publique)"]
-
+keywords = ["minister", "politique", "gouvernement", "femme politique", "homme politique"]
+suffixes = ["", "_(homme_politique)", "_(femme_politique)", "_(PDG)", "_(dirigeant)", "_(personnalité_publique)"]
 
 def process(index, name, dob):
     try:
@@ -34,33 +30,26 @@ def process(index, name, dob):
         return index, f"Error: {str(e)}", "error"
 
 # Main
-
 if __name__ == "__main__":
     import pandas as pd
     from concurrent.futures import ThreadPoolExecutor
 
     # Load data
-    input_file = base_path / "fetch/scholars/src/college_de_france_liste_historique_chaires.xlsx"
-    df_raw = pd.read_excel(input_file)
+    input_file = base_path / "scraping/ministers/src/ministers_list.csv"
+    df_raw = pd.read_csv(input_file, sep=None, engine='python')
     
     df = pd.DataFrame(columns=["name", "tag", "dob", "pob"])
     
-    for idx in range(399, len(df_raw)):
-        years = str(df_raw.iloc[idx, 3])
-        if "-" in years:
-            start, end = years.split("-", 1)
-            end = end.strip()
-            # We keep only if the course was ongoing during the Fifth Republic, or is still ongoing
-            if not end.isdigit() or int(end) >= 1958:
-                name = str(df_raw.iloc[idx, 1]) + " " + str(df_raw.iloc[idx, 0])
-                df = pd.concat([df, pd.DataFrame([{
-                    "name": name,
-                    "tag": "college_de_france",
-                    "dob": "",
-                    "pob": ""
-                }])], ignore_index=True)
+    for idx in range(len(df_raw)):
+            name = str(df_raw.iloc[idx, 1]) + " " + str(df_raw.iloc[idx, 0])
+            df = pd.concat([df, pd.DataFrame([{
+                "name": name,
+                "tag": "minister",
+                "dob": "",
+                "pob": ""
+            }])], ignore_index=True)
 
-    print(f"Scraping wikipedia for dob of {len(df)} professors...")
+    print(f"Scraping wikipedia for dob and pob of {len(df)} ministers...")
     total = len(df)
 
     with ThreadPoolExecutor(max_workers=10) as executor:
@@ -72,7 +61,7 @@ if __name__ == "__main__":
             df.at[idx, 'dob'] = dob
             print(f"\r\033[K[{idx}/{total}] {df.at[idx, 'name']} : {pob}, {dob}", end="", flush=True)
 
-    output_file = base_path / "fetch/scholars/interim/cf_geo_missing.csv"
+    output_file = base_path / "scraping/ministers/interim/geo_missing.csv"
     df.to_csv(output_file, index=False)
     print(df.head())
     print(f"\nResults saved to {output_file}")

@@ -10,15 +10,15 @@ import re
 base_path = Path("~/EliteCradle").expanduser()
 
 # Network config
-utils.force_ipv4()
+
 
 # URL config
 global_url = "https://fr.wikipedia.org/wiki/" # Using french wikipedia for french personalities
-headers = {'User-Agent': 'fetchFrenchPresidents'}
+headers = {'User-Agent': 'scrapingFrenchPresidents'}
 presidents = []
 
 # Reading our list of presidents
-with open(base_path / "fetch/presidents/src/presidents_list.txt", "r", encoding="utf-8") as f:
+with open(base_path / "scraping/presidents/src/presidents_list.txt", "r", encoding="utf-8") as f:
     raw_list = [line.strip() for line in f if line.strip()]
     presidents_list = list(dict.fromkeys(raw_list)) # Removing duplicates before scrapping
 
@@ -98,4 +98,4 @@ df = df[['name', 'tag', 'dob', 'pob', 'dep_name', 'dep_num', 'region', 'lat', 'l
 
 print(df)
 
-df.to_csv(base_path / "fetch/presidents/interim/presidents_data.csv", index=False)
+df.to_csv(base_path / "scraping/presidents/interim/presidents_data.csv", index=False)

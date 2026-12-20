@@ -1,5 +1,4 @@
 from matplotlib.ticker import MaxNLocator
-from shapely.geometry import Point
 import matplotlib.colors as mcolors
 import matplotlib.pyplot as plt
 import statsmodels.api as sm
@@ -10,19 +9,22 @@ import seaborn as sns
 import pandas as pd
 import numpy as np
 import warnings
+import sys
 import os
 
 warnings.filterwarnings('ignore')
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(base_path))
+from utils import CATEGORY_COLORS
 
 ##### 1. DATA SOURCES #####
 
 df = pd.read_csv(base_path / "scraping/merging/out/merged_clean.csv", sep=None, engine='python')
 
 # Demographic and economic sources
-df_city   = pd.read_csv(base_path / "analyzing/processed/analyzing_city.csv",       sep=None, engine='python')
-df_dept   = pd.read_csv(base_path / "analyzing/processed/analyzing_department.csv", sep=None, engine='python')
-df_region = pd.read_csv(base_path / "analyzing/processed/analyzing_region.csv",     sep=None, engine='python')
+df_city   = pd.read_csv(base_path / "analyzing/processed/analysis_city.csv",       sep=None, engine='python')
+df_dept   = pd.read_csv(base_path / "analyzing/processed/analysis_department.csv", sep=None, engine='python')
+df_region = pd.read_csv(base_path / "analyzing/processed/analysis_region.csv",     sep=None, engine='python')
 
 
 # Creating df_city_merged : summing all Paris personalities in the Paris line
@@ -63,12 +65,12 @@ GLOBAL_STACKS = ['parliament', 'senat', 'minister', 'executive', 'scholar', 'pre
 OUTPUT_DIR = base_path / "analyzing/out"
 REG_OUTPUT_DIR = os.path.join(OUTPUT_DIR, "regressions")
 plt.rcParams['font.family'] = 'sans-serif'
-plt.rcParams['font.sans-serif'] = ['Helvetica', 'Arial']
+plt.rcParams['font.sans-serif'] = ['Arial', 'Arial']
 
 
 # BUBBLE MAPS
 MAP_CACHE = os.path.join(OUTPUT_DIR, "france_regions.geojson")
-GROUP_COLORS = {"Global": "#A52A2A", "Political": "#E63946", "Collège de France": "#6D597A", "Executives": "#F4A261"}
+GROUP_COLORS = {"Global": "#e78114", "Political": "#92a0c5", "Collège de France": "#df3c3a", "Executives": "#eb6036"}
 SCALE = 1.2 
 MAX_BUBBLE_SIZE = 2000 
 GLOBAL_MAX_POP = df.groupby(['lat', 'lon']).size().max()
@@ -134,36 +136,40 @@ def print_concentration(df, id_col, level_name, groups):
         print(f"    Top 10 : {top10_pct:.1f}%")
 
 
-def apply_d3_style(ax, title, is_stacked=False):
+def apply_d3_style(ax):
     for spine in ax.spines.values():
         spine.set_visible(False)
     ax.yaxis.set_major_locator(MaxNLocator(integer=True))
     ax.tick_params(axis='both', which='major', labelsize=9, colors='#444444')
-    ax.set_title(title, loc='left', pad=20, color='#222222')
+    ax.tick_params(axis='x', labelsize=10)
+    for label in ax.get_xticklabels():
+        label.set_fontfamily('Arial')
+        label.set_fontweight('normal') # label rankings
 
 
 # Simple bar chart for scholar and executive
-def plot_simple_bar(ax, df, id_col, group, title):
-    total_n = int(df[group].sum())
-    title = f"{title} (n = {total_n})"
+def plot_simple_bar(ax, df, id_col, group):
     top_df = df.dropna(subset=[group]).sort_values(group, ascending=False).head(10)
     x_labels = top_df[id_col].astype(str).tolist()
+    
+    # on limite les labels à 15 caractères
+    x_labels = [label if len(label) <= 13 else f"{label[:12]}…" for label in x_labels]
     y_values = top_df[group].values
     x_pos = np.arange(len(x_labels))
-    ax.bar(x_pos, y_values, color='steelblue', width=0.95)
+    ax.bar(x_pos, y_values, color=CATEGORY_COLORS.get(group, 'steelblue'), width=0.95)
     ax.set_xticks(x_pos)
     ax.set_xticklabels(x_labels, rotation=45, ha='right')
     ax.set_xlim(-0.5, len(x_labels) - 0.5)
     
-    apply_d3_style(ax, title)
+    apply_d3_style(ax)
 
 
 # Stacked bar chart for global and political
-def plot_stacked_bar(ax, df, id_col, group_total, stack_cols, title):
-    total_n = int(df[group_total].sum())
-    title = f"{title} (n = {total_n})"
+def plot_stacked_bar(ax, df, id_col, group_total, stack_cols):
     top_df = df.dropna(subset=[group_total]).sort_values(group_total, ascending=False).head(10)
     x_labels = top_df[id_col].astype(str).tolist()
+    # on limite les labels à 15 caractères
+    x_labels = [label if len(label) <= 15 else f"{label[:14]}…" for label in x_labels]
     x_pos = np.arange(len(x_labels))
 
     valid_cols = [c for c in stack_cols if c in df.columns]
@@ -173,38 +179,103 @@ def plot_stacked_bar(ax, df, id_col, group_total, stack_cols, title):
         bottom = np.zeros(len(top_df))
         for col in valid_cols:
             values = top_df[col].fillna(0).values
-        cmap = plt.get_cmap('Spectral')
-        colors = cmap(np.linspace(0.1, 0.9, len(valid_cols)))
-        
         for i, col in enumerate(valid_cols):
             values = top_df[col].fillna(0).values
-            ax.bar(x_pos, values, bottom=bottom, label=col.capitalize(), color=colors[i], width=0.95)
+            ax.bar(
+                x_pos,
+                values,
+                bottom=bottom,
+                label=col.capitalize(),
+                color=CATEGORY_COLORS.get(col, '#999999'),
+                width=0.95,
+            )
             bottom += values
-            
-        ax.legend(frameon=False, fontsize='small', loc='upper right', prop={'family': 'sans-serif', 'size': 9})
 
     ax.set_xticks(x_pos)
     ax.set_xticklabels(x_labels, rotation=45, ha='right')
     ax.set_xlim(-0.5, len(x_labels) - 0.5)
-    apply_d3_style(ax, title, is_stacked=True)
+    apply_d3_style(ax)
 
 
-def export_level_charts(df, id_col, level_name):
-    fig, axes = plt.subplots(1, 4, figsize=(24, 6))
-    n_entities = len(df)
-    display_name = level_name.replace('_', ' ')
+def export_level_charts(levels):
+    nrows = len(levels)
+    fig, axes = plt.subplots(nrows, 4, figsize=(18, 3 * nrows), squeeze=False)
+    fig.suptitle(
+        "Figure 1: Rankings of personalities count by geographical scale",
+        fontsize=26,
+        fontweight='bold',
+        fontfamily='Arial',
+        x=0.012,
+        ha='left',
+        y=0.985,
+    )
+    row_labels = []
+    scale_labels = {
+        "Region": "A. Regional scale",
+        "Department": "B. Departmental scale",
+        "City": "C. City scale",
+        "City_Merged": "D. City scale (merged)",
+        "Arrondissements": "E. Arrondissement scale",
+    }
 
-    fig.suptitle(f"{display_name} ({n_entities} entities)", fontsize=14, fontname='Helvetica')
+    for row, (df, id_col, level_name) in enumerate(levels):
+        display_name = level_name.replace('_', ' ')
+        plot_stacked_bar(axes[row, 0], df, id_col, 'global', GLOBAL_STACKS)
+        plot_stacked_bar(axes[row, 1], df, id_col, 'politics', POLITICS_STACKS)
+        plot_simple_bar(axes[row, 2], df, id_col, 'scholar')
+        plot_simple_bar(axes[row, 3], df, id_col, 'executive')
+        row_labels.append(f"{scale_labels.get(level_name, display_name)} (n={len(df):,})")
 
-    plot_stacked_bar(axes[0], df, id_col, 'global', GLOBAL_STACKS, 'Global')
-    plot_stacked_bar(axes[1], df, id_col, 'politics', POLITICS_STACKS, 'Political')
-    plot_simple_bar(axes[2], df, id_col, 'scholar', 'Scholars')
-    plot_simple_bar(axes[3], df, id_col, 'executive', 'Executives')
-    plt.tight_layout()
-    
-    filename = os.path.join(OUTPUT_DIR, f"top_{level_name.lower().replace(' ', '_')}.png")
-    plt.savefig(filename, dpi=300, bbox_inches='tight', transparent=False, facecolor='white')
-    plt.close()
+    fig.tight_layout(rect=[0, 0, 1, 0.94], h_pad=5.0)
+    # Laisse de la place pour les en-têtes de la ligne E
+    for ax in axes[-1]:
+        pos = ax.get_position()
+        ax.set_position([pos.x0, pos.y0, pos.width, pos.height - 0.018])
+
+    handles, legend_labels = axes[0, 0].get_legend_handles_labels() # gestion de la légende
+    fig.legend(
+        handles, legend_labels,
+        loc='upper right',
+        bbox_to_anchor=(0.995, 0.945),
+        ncol=len(legend_labels),
+        frameon=False,
+        handlelength = 0.8, # largeur des rectangles
+        handletextpad = 0.3, # écart entre le rectangle et le texte
+        columnspacing = 1.2, # écart entre les colonnes de la légende
+        prop={'family': 'Arial', 'size': 16, 'weight': 'normal'},
+    )
+
+    columns = [
+        ('global', 'Global'),
+        ('politics', 'Political'),
+        ('scholar', 'Scholars'),
+        ('executive', 'Executives'),
+    ]
+
+    def add_column_headers(df, row, y):
+        for col, (key, title) in enumerate(columns):
+            pos = axes[row, col].get_position()
+            fig.text(
+                (pos.x0 + pos.x1) / 2, y,
+                f"{title} (n = {int(df[key].sum())})",
+                ha='center', va='bottom', fontsize=16, color='#222222',
+            )
+
+    for row, label in enumerate(row_labels):
+        y = axes[row, 0].get_position().y1 + 0.013
+        fig.text(
+            0.012, y, label,
+            ha='left', va='bottom',
+            fontsize=20, fontweight='bold', fontfamily='Arial', color='#222222',
+        )
+        if row == 0:
+            add_column_headers(levels[0][0], row, y + 0.024)
+        if row == len(levels) - 1:
+            add_column_headers(levels[-1][0], row, y + 0.024)
+
+    filename = os.path.join(OUTPUT_DIR, "rankings.svg")
+    fig.savefig(filename, format='svg', bbox_inches='tight', transparent=False, facecolor='white')
+    plt.close(fig)
 
 
 # Bubble map
@@ -249,7 +320,7 @@ def export_choropleths(df_data, id_col, level_name, geo_url):
     
     # Adaptative size
     h = 5 if level_name == 'Arrondissements' else 7
-    fig, axes = plt.subplots(1, 4, figsize=(24, h), facecolor='white')
+    fig, axes = plt.subplots(1, 4, figsize=(18, h), facecolor='white')
 
     #gdf_geo = gpd.read_file(geo_url)
     
@@ -273,10 +344,10 @@ def export_choropleths(df_data, id_col, level_name, geo_url):
     gdf_merged = gdf_geo.merge(df_data, left_on=geo_key, right_on=id_col, how='left')
     
     groups = [
-        ('global', 'Global', '#A52A2A'),
-        ('politics', 'Political', '#E63946'),
-        ('scholar', 'Collège de France', '#6D597A'),
-        ('executive', 'Executives', '#F4A261')]
+        ('global', 'Global', '#e78114'),
+        ('politics', 'Political', '#92a0c5'),
+        ('scholar', 'Collège de France', '#df3c3a'),
+        ('executive', 'Executives', '#eb6036')]
     
     for i, (col, title, base_color) in enumerate(groups):
         ax = axes[i]
@@ -294,11 +365,40 @@ def export_choropleths(df_data, id_col, level_name, geo_url):
                 ax.set_ylim(48.81, 48.91)
         
         ax.axis('off')
-        total_n = int(df_data[col].sum())
-        ax.set_title(f"{title} (n = {total_n})", loc='left', x=0.06, fontsize=12, fontweight='bold', color='#222222')
+        if level_name in ('Region', 'Arrondissements'):
+            ax.set_anchor('N')
+        #total_n = int(df_data[col].sum())
+        #ax.set_title(f"{title} (n = {total_n})", loc='left', x=0.06, fontsize=12, fontweight='bold', color='#222222')
 
-    fig.suptitle(f"Choropleth Maps by {level_name}",fontsize=14, fontname='Helvetica', y=0.96)
-    plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+    section_title = {
+        'Region': 'B. Regional choropleth',
+        'Arrondissements': 'C. Parisian arrondissement choropleth',
+    }.get(level_name)
+    if section_title:
+        fig.suptitle(
+            section_title,
+            fontsize=20,
+            fontweight='bold',
+            fontfamily='Arial',
+            x=0.012,
+            ha='left',
+            y=0.985,
+        )
+        plt.tight_layout(rect=[0, 0.03, 1, 1])
+        if level_name == 'Region':
+            for ax in axes:
+                pos = ax.get_position()
+                width = pos.width * 1.15
+                height = pos.height * 1.15
+                ax.set_position([
+                    pos.x0 - (width - pos.width) / 2,
+                    pos.y1 - height,
+                    width,
+                    height,
+                ])
+    else:
+        fig.suptitle(f"Choropleth Maps by {level_name}", fontsize=14, fontname='Arial', y=0.96)
+        plt.tight_layout(rect=[0, 0.03, 1, 0.95])
     
     filename = os.path.join(OUTPUT_DIR, f"choropleth_{level_name.lower()}.png")
     plt.savefig(filename, dpi=600, bbox_inches='tight')
@@ -329,9 +429,9 @@ def heatmap_correlation(df, level_name, groups, eco_vars):
         cbar=False,
         cbar_kws={'ticks': [-1, 0, 1]},
     )
-    ax.set_title(f'{level_name} Correlation Matrix', pad=12, fontname='Helvetica')
-    ax.set_xticklabels(ax.get_xticklabels(), fontsize=9, fontname='Helvetica')
-    ax.set_yticklabels(ax.get_yticklabels(), fontsize=9, fontname='Helvetica')
+    ax.set_title(f'{level_name} Correlation Matrix', pad=12, fontname='Arial')
+    ax.set_xticklabels(ax.get_xticklabels(), fontsize=9, fontname='Arial')
+    ax.set_yticklabels(ax.get_yticklabels(), fontsize=9, fontname='Arial')
     ax.tick_params(axis='both', length=0)
 
     plt.tight_layout()
@@ -471,12 +571,11 @@ print_concentration(df_arr, 'pob', 'Arrondissements', GROUPS)
 levels_to_export = [
     (df_region,      'region', 'Region'),
     (df_dept,        'dept',   'Department'),
-    (df_city_merged, 'pob',    'City_Merged'),
     (df_city,        'pob',    'City'),
+    (df_city_merged, 'pob',    'City_Merged'),
     (df_arr,         'pob',    'Arrondissements')]
 
-for df_level, id_col, level_name in levels_to_export:
-    export_level_charts(df_level, id_col, level_name)
+export_level_charts(levels_to_export)
 
 # Bubble map
 france_geo = get_metropolitan_france()
@@ -487,27 +586,57 @@ configs = [
     ("Collège de France", df[df['tag'] == 'scholar']),
     ("Executives", df[df['tag'] == 'executive']),]
 
-fig, axes = plt.subplots(1, 4, figsize=(20, 6), facecolor='white')
+fig, axes = plt.subplots(1, 4, figsize=(18, 6), facecolor='white')
+
 
 for i, (name, data_subset) in enumerate(configs):
     ax = axes[i]
     for spine in ax.spines.values(): spine.set_visible(False)
     france_geo.plot(ax=ax, color='#eeeeee', edgecolor='white', linewidth=0.7)
     gdf_bubbles = prepare_bubble_data(data_subset)
-    total_n = len(data_subset)
+    #total_n = len(data_subset)
     
     if not gdf_bubbles.empty:
         ratios = (gdf_bubbles['population'] / GLOBAL_MAX_POP) ** SCALE
         sizes = ratios * MAX_BUBBLE_SIZE
         ax.scatter(gdf_bubbles.geometry.x, gdf_bubbles.geometry.y, s=sizes, color=GROUP_COLORS[name], alpha=0.5, edgecolors='white', linewidths=0.5, zorder=3)
     
-    ax.set_title(f"{name} (n = {total_n})", x=0.06, loc='left', pad=10, fontsize=12, color='#222222', fontweight='bold')
+    #ax.set_title(f"{name} (n = {total_n})", x=0.06, loc='left', pad=10, fontsize=12, color='#222222', fontweight='bold') # removing titles
     ax.set_xlim(-5.5, 10)
     ax.set_ylim(41, 51.5)
     ax.axis('off')
 
-fig.suptitle(f"Bubble Map of Personnalities in Mainland France", fontsize=14, fontname='Helvetica')
-plt.tight_layout(rect=[0, 0.03, 1, 0.97])
+fig.text(
+    0.012,
+    0.985,
+    "Figure 2: Geographical density at multiple scales",
+    fontsize=26,
+    fontweight='bold',
+    fontfamily='Arial',
+    ha='left',
+    va='top',
+)
+fig.text(
+    0.012,
+    0.90,
+    "A. National bubble map",
+    fontsize=20,
+    fontweight='bold',
+    fontfamily='Arial',
+    ha='left',
+    va='top',
+)
+plt.tight_layout(rect=[0, 0.03, 1, 0.83])
+for ax in axes:
+    pos = ax.get_position()
+    width = pos.width * 1.10
+    height = pos.height * 1.10
+    ax.set_position([
+        pos.x0 - (width - pos.width) / 2,
+        pos.y0 - (height - pos.height) / 2,
+        width,
+        height,
+    ])
 plt.savefig(os.path.join(OUTPUT_DIR, "bubble_map.png"), dpi=300, bbox_inches='tight')
 
 # CHOROPLETH MAPS

@@ -1,27 +1,27 @@
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:                 global   R-squared:                       0.619
+Dep. Variable:                 global   R-squared:                       0.620
 Model:                            OLS   Adj. R-squared:                  0.619
-Method:                 Least Squares   F-statistic:                     1409.
-Date:                Mon, 06 Apr 2026   Prob (F-statistic):               0.00
-Time:                        10:19:04   Log-Likelihood:                -2030.6
-No. Observations:                3468   AIC:                             4071.
-Df Residuals:                    3463   BIC:                             4102.
+Method:                 Least Squares   F-statistic:                     1410.
+Date:                Sun, 20 Dec 2026   Prob (F-statistic):               0.00
+Time:                        15:01:06   Log-Likelihood:                -2029.4
+No. Observations:                3468   AIC:                             4069.
+Df Residuals:                    3463   BIC:                             4100.
 Df Model:                           4                                         
 Covariance Type:            nonrobust                                         
 ===============================================================================
                   coef    std err          t      P>|t|      [0.025      0.975]
 -------------------------------------------------------------------------------
-const          -3.6789      0.179    -20.588      0.000      -4.029      -3.329
-expo_demog      0.4371      0.013     33.444      0.000       0.411       0.463
-tertiaire       0.0859      0.040      2.148      0.032       0.008       0.164
-lycees_gt       0.2665      0.022     11.919      0.000       0.223       0.310
-prepa_count     0.1881      0.017     10.968      0.000       0.154       0.222
+const          -3.6939      0.179    -20.652      0.000      -4.045      -3.343
+expo_demog      0.4383      0.013     33.500      0.000       0.413       0.464
+tertiaire       0.0874      0.040      2.183      0.029       0.009       0.166
+lycees_gt       0.2651      0.022     11.857      0.000       0.221       0.309
+prepa_count     0.1878      0.017     10.956      0.000       0.154       0.221
 ==============================================================================
-Omnibus:                      243.106   Durbin-Watson:                   1.946
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):              428.287
-Skew:                           0.517   Prob(JB):                     9.97e-94
-Kurtosis:                       4.376   Cond. No.                         234.
+Omnibus:                      240.600   Durbin-Watson:                   1.947
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):              423.025
+Skew:                           0.514   Prob(JB):                     1.38e-92
+Kurtosis:                       4.368   Cond. No.                         234.
 ==============================================================================
 
 Notes:

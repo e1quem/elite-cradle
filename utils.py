@@ -8,6 +8,35 @@ import socket
 import time
 import re
 
+#CATEGORY_COLORS = {
+#    'parliament': '#d43d4f',
+#    'senat': '#f99355',
+#    'minister': '#fee695',
+#    'executive': '#ebf7a0',
+#    'scholar': '#8fd2a4',
+#    'president': '#3387bc',
+#}
+
+# Brook 1
+#CATEGORY_COLORS = {
+#    'parliament': '#92a0c5',
+#    'senat': '#df3c3a',
+#    'minister': '#d8bb02',
+#    'executive': '#e08f2e',
+#    'scholar': '#babfb4',
+#    'president': '#767877',
+#}
+
+# Brook 2
+CATEGORY_COLORS = {
+    'parliament': '#e78114', 
+    'senat': '#d8bb02',
+    'minister': '#92a0c5',
+    'executive': '#eb6036',
+    'scholar': '#df3c3a',
+    'president': '#f2a668',
+}
+
 # Using data.gouv.fr API to obtain GPS localisation, dept number and region of each pob
 def finding_geo(pob):
     # Cleaning empty values

@@ -4,12 +4,16 @@
 
 This project analyses the place of birth of prominent political, corporate and academic figures throughout the French Fifth Republic. Our approach cross-references demographic and socio-economic factors with a web-scraped database of 6,500 individuals's place of birth. At the city scale, our regressions on elites' geographical origins highlight a Parisian dominance and underlines classical outliers such as Neuilly-sur-Seine and Boulogne-Billancourt.
 
+<br>
 
 ## Introduction
 
 Based on the well-known role of social origin¹ and education² in the making of elites in French sociology, we seek to find out if web-scraped data of elites' places of birth reproduces those results and if demographic, economic and social factors explain this result from a geographical perspective. 
 
 This project was first conceived as an automated internet scraping exercise. We use those techniques to build a dataset referencing the place of birth of numerous public figures based on web sources. We focus on three categories of individuals : elected politicians (including presidents, ministers, Parliament members and senators), scholars (professors of the Collège de France and relevant professors) top executives (CEOs, administrators and board members of large companies). To preserve data availability and to remain broadly in line with the contemporary picture, we limit the scope of our study to individuals that became notorious during the Fifth Republic (1958-). We gepgraphically focus on mainland France and overseas territories except for Mayotte: this choice stems from INSEE's data availability constraints. 
+
+<br>
+
 
 ## I. Data
 
@@ -45,7 +49,7 @@ There isn't any official list of CEOs and top executives of CAC40 companies. We 
 
 Those datasets then need to be merged. Some individuals are present in multiple categories at once, and we handle those case by applying the following career progression hierarchy: *president* > *minister* > *scholar* > *executive* > *senator* > *depute*. Our raw merged file interim/merged_raw.csv) contains 7,745 rows. Follows a manual cleaning step, in which we delete individuals born before 1870, delete those born in foreign cities with french homonyms, and update names of municipalities that have since ceased to exist. We are left with a clean dataset of 6,500 individuals structured in the following way:
 
-| Category    | Type             | #          | %              | Name src                     | *Pob* src                    |
+| Category    | Type             | #          | %              | Name source                     | *Pob* source                    |
 | ----------- | ---------------- | ---------- | -------------- | ---------------------------- | ---------------------------- |
 | *Political* | parliament | 3,590      | 55.2%          | Sycomore                     | Sycomore                     |
 | *Political* | senat      | 1,280      | 19.7%          | Senate                       | Wikipedia                    |
@@ -55,7 +59,6 @@ Those datasets then need to be merged. Some individuals are present in multiple 
 | *Corporate* | executive  | 603        | 9.3%           | Pappers, Wikipedia           | Wikipedia                    |
 | **Total**  |                  | **6,500**  | **100%**        |                              |                              |
 
-<br>
 
 ¹ *Benveniste, S. (2026). Noble Lineage and Inequalities in Access to Elite Education. ; Benveniste, S., & Pavie, A. (2025). Elites: Origin, education, destination. ; Birnbaum, P., Barucq, C., Bellaiche, M., & Marié, A. (1978). La Classe dirigeante française: Dissociation, interpénétration, intégration. ; Bourdieu, P. (2002). La noblesse d’état: Grandes écoles et esprit de corps. ; Gavras, J. (2017). Les Bonnes Conditions.* 
 
@@ -63,6 +66,7 @@ Those datasets then need to be merged. Some individuals are present in multiple 
 
 ³ *This [data.gouv.fr dataset](https://www.data.gouv.fr/datasets/fichier-historique-des-deputes-et-de-leurs-mandats) produced by the National Assembly only goes back to 1997.  We don't use the [BRÉF database](https://zenodo.org/records/14628510) : it only has data for 1,517 National Assembly Members. while it contains data for 1,740 senate members, it only has data for 1,517 National Assembly Members.*
 
+<br>
 
 ### 2. Statistical data
 
@@ -76,66 +80,35 @@ $$\text{expo}\_\text{demog}_g = \sum \bar{P}_{g,d}(\frac{n_d}{6,500})$$
 where $\bar{P}_{g,d}$ is the mean of population censuses in birth decade $d$ of entity $g$ , $n_d$ is the number of figures born in decade $d$ and $6,500$ is the notal number of figures.
 
 For economic, social and educational data, such panel data isn't available across the full study period and at all the geographic scales. We hence use the most recent datasets as contemporary proxies. For economic data at the departmental and regional scale, we obtain median income and poverty rate from INSEE's [Standard of living and poverty by region](https://www.insee.fr/fr/statistiques/7941411?sommaire=7941491) dataset (src/RPM2024-F21.xlsx) and DREES's [2023 Statistical Overview](https://data.drees.solidarites-sante.gouv.fr/explore/dataset/panorama-statistique-toutes-thematiques/information/) (Panorama_statistique_2024.xlsx). For municipalities, we obtain the median income from Geoptis's 2021 [Income of the French at the municipal scale](https://www.data.gouv.fr/datasets/revenu-des-francais-a-la-commune) dataset. For various social data at each scale (i.e. population density, share of diploma holders), we rely on the [Territory Observatory database](https://www.observatoire-des-territoires.gouv.fr/outils/cartographie-interactive/#bbox=-211484,6329234,794317,830849&c=indicator&selcodgeo=95176&view=map76). For educational data at the departmental and regional scale, we use INSEE's [Secondary schools at the start of the 2024 academic year](https://www.insee.fr/fr/statistiques/2012787#tableau-TCRD_061_tab1_regions2016) list. For municipal count, we use the [2024 Ministry of Higher Education enrolment figures for higher education](https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits/). For preparatory classes, we rely on the [Ministry of Higher Education count of students enrolled in preparatory classes](https://data.enseignementsup-recherche.gouv.fr/explore/assets/fr-esr-atlas_regional-effectifs-d-etudiants-inscrits-detail_etablissements/export/) dataset.  We use cross_sourcing.py to aggregate the biographical dataset by place of birth and combine it with demographic, educational and socio-economic data et the city, departmental and regional lebel. Homonymous cities are distinguished using their department number. We use a RapidFuzz match with an 85% similarity threshold to allow matches despite minor differences with the official INSEE nomenclature. 
-<br><br>
 
-## Analysis
+<br>
 
-In ```/analyzing```, we describe our dataset using maps and rankings before analysing it with multivariate regressions using socio-economic factors.
-<br><br>
+## II. Analysis
 
-### Rankings
+We describe and analyze our dataset using maps, rankings and regressions.
 
-On a regional scale **[Figure 1]**, there is a clear predominance of Île-de-France across all categories in terms of personalities count. It is also the most populated French region, counting 12.38 million inhabitants in 2025, whereas the second most populous region, Auverge-Rhône-Alpes, had a population of 8.16 million according to [INSEE](https://www.insee.fr/fr/statistiques/8290644?sommaire=8290669). This ranking mostly follows the demographic ranking of regions, as most of them are similarly sized.
+### 1. Descriptive rankings and maps
 
-The global top three regions account for 42.2% of all prominent figures while the top five account for 59.9%. This dominancy of the podium is emphasized for executives and scholars, representing respectively 49.9% and 61.2% of the total count.
+Maps and rankings give us a quick overview of our dataset. At the regional scale, elite count mostly reflects demographic rank: there is for example a clear predominance of Île-de-France, which is also the most populated French region, counting [1.5 times more inhabitants than the second most populous region in 2025](https://www.insee.fr/fr/statistiques/8290644?sommaire=8290669). Across all categories, the first three and five regions respectively account for 42.2% and 59.9% of figures. Paris has a salient lead in the departmental ranking, while the first 10 departments (out of a hundred) account for 35.5% of figures. The city ranking further highlights Paris' lead, with the top ranking cities (Paris, Lyon and Marseille) also being the three major cities of the country. It is however surprising to observe that Neuilly-sur-Seine ([59 200 inhabitants](https://www.insee.fr/fr/statistiques/2011101?geo=COM-92051)) ranks fourth on the global ranking, followed by Boulogne-Billancourt ([120 205 inhabitants](https://www.insee.fr/fr/statistiques/2011101?geo=COM-92012)) and the 16th arrondissement of Paris, in front of Toulouse, the [fourth largest city of the country](https://www.insee.fr/fr/statistiques/2011101?geo=COM-31555). This is salient for scholars and executives, where Neuilly-sur-Seine and Boulogne-Billancourt produce more individuals than cities like Marseille and Lyon. This over-representation of affluent western Parisian suburbs questions the role played by the geographical concentration of economic capital in elite production. We note that out of 34,858 cities, only 2,232 are places of origin our at least one individual. Merging all arrondissements as "Paris" further hihglights the high ranking of the capital, [a well studied historical case](https://books.openedition.org/psorbonne/868#anchor-resume). Within the arrondissements themselves, over half (51.1%) of global personalities come from the same five Parisian arrondissements (out of twenty).
 
-For the departmental ranking **[Figure 2]**, Paris has a pronounced lead across all categories. The three first global departments account for 21% of all personalities, while the ten first account for 35.5% - a noticeable share out of 100 departments. The top three lead is most pronounced for executives, at 40.6%, and least marked for politics, at 17.7%.
+![Rankins](analyzing/out/rankings.svg)
 
-**Figure 1: Ranking of personalities count per region** 
-![Regional ranking](analyzing/out/top_region.png)
+These descriptive rankings underline the peculiar cases of Neuilly-sur-Seine and Boulogne-Billancourt and justify the use of socio-economic variables for a thorough analysis and explanation of these observations. 
 
-**Figure 2: Ranking of personalities count per department**
-![Departmental ranking](analyzing/out/top_department.png)
+Figure 2 gives us a geographical perspective of our dataset. We notice a high concentration around Paris and its peripheral municipalities, while the Nord department distinguishes itself by having multiple mid-size clusters. The weight of major cities is clearly distinguishable, as well as a significant concentration along the south-east coastline. The weight of Île-de-France is particularly evident on regional choropleths across all categories (Figure 7). Plotting a map per Parisian arrondissement underlines the high count of elites coming from the West of Paris whereas the North-East is less represented in our dataset.
 
-**Figure 3** further highlights the Parisian lead. The top ranking cities - Paris, Lyon and Marseille - are the three major cities of the country. However, it is surprising to observe that Neuilly-sur-Seine ([59 200 inhabitants](https://www.insee.fr/fr/statistiques/2011101?geo=COM-92051)) ranks fourth on the global ranking, followed by Boulogne-Billancourt ([120 205 inhabitants](https://www.insee.fr/fr/statistiques/2011101?geo=COM-92012)) and the 16th arrondissement of Paris, in front of Toulouse, the [fourth largest city of the country](https://www.insee.fr/fr/statistiques/2011101?geo=COM-31555). This is substantial for scholars and executives, where Neuilly-sur-Seine and Boulogne-Billancourt produce more individuals than cities like Marseille and Lyon.
-
-This over-representation of affluent western Parisian suburbs questions the role played by the geographical concentration of economic capital in elite production. Merging all arrondissements under "Paris" **[Figure 4]** further highlights the high ranking of the capital, [a well studied historical case](https://books.openedition.org/psorbonne/868#anchor-resume). The ranking of Parisian arrondissements **[Figure 5]** shows that over half (51.1%) of the global personalities count come from five Parisian arrondissements out of twenty.
-
-**Figure 3: Ranking of personalities count per city** 
-![Municipal ranking](analyzing/out/top_city.png)
-
-**Figure 4: Ranking of personalities count per city (Paris merged)** 
-![Municipal ranking - Paris merged](analyzing/out/top_city_merged.png)
-
-**Figure 5: Ranking of personalities count per arrondissement**
-![Arrondissement ranking](analyzing/out/top_arrondissements.png)
-
-These descriptive rankings underline peculiar cases like that of Neuilly-sur-Seine and Boulogne-Billancourt and justify the use of socio-economic variables for a thorough analysis of these observations. 
-<br><br>
-
-### Maps
-
-A bubble map per category **[Figure 6]** gives a macro perspective of elites origins in mainland France. Visually, we notice a high concentration around Paris and its peripheral municipalities. The Nord department distinguishes itself by having multiple mid-size clusters instead of a unique large one. The weight of large cities is clearly distinguishable: Paris, Lyon, Marseille, etc. There is also a significant concentration along the south-east coastline of the country.
-
-**Figure 6: Bubble map of elites origins per category in mainland France**
 ![Bubble map](analyzing/out/bubble_map.png)
-
-On a regional choropleth map **[Figure 7]**, the weight of Île-de-France is particularly evident. On a departmental scale **[Figure 8]**, highlighted departments are those containing major cities, such as Nord (Lille), Rhône (Lyon) and Bouches-du-Rhône (Marseille). At the municipal level **[Figure 9]**, is apparent that origin cities are distributed evenly across the territory when intensity is disregarded. Finally, plotting a map per Parisian arrondissement **[Figure 10]** shows the high count of elites coming from the West and South of Paris whereas the North-East is less represented in our dataset.
-
-**Figure 7: Choropleth map of elites origins per category on a regional scale in mainland France**
 ![Regional choropleth](analyzing/out/choropleth_region.png)
-
-**Figure 8: Choropleth map of elites origins per category on a departmental scale in mainland France**
-![Departmental choropleth](analyzing/out/choropleth_department.png)
-
-**Figure 9: Choropleth map of elites origins per category on a municipal scale in mainland France**
-![Municipal choropleth](analyzing/out/choropleth_city.png)
-
-**Figure 10: Choropleth map of elites origins per category for Parisian arrondissements**
 ![Arrondissements choropleth](analyzing/out/choropleth_arrondissements.png)
-<br><br>
 
-### Correlations
+<br>
+
+### 2. Statistical analysis
+
+To move beyond a purely descriptive and visual analysis, we use socio-economic data to try and understand what characteristics are associated with variation in geographical elite counts. For example, our rankings — and our intuition — point towards a role played by a demographic proxy: if the probability of elite birth was constant across the country, our measured count would be linearly correlated with population censuses, give-or-take measurement errors. But our previous results also highlighted that other, unobserved variables, might bat at stake, since the linear relationship is broken at the departmental and city scale.
+
+
+{expliquer le choix des variables explicatives}
 
 To go beyond a basic visual analysis, we use multivariate linear regressions to examine the role of demographic and socio-economic factors in the origins of elites. 
 
@@ -179,9 +152,9 @@ On a global basis **[Figure 15]**, overperforming departments include Hauts-de-S
   <img src=analyzing/out/regression_multi_departments.png width="600">
 </p>
 
-At the city scale, analysing 34,868 French cities at once proves to be challenging: they share highly different socio-economic situations, and uneven elite production. There is a huge number of small municipalities that have no secondary schools, no preparatory classes, and few managers and intellectual professions. In fact, only 2,232 cities produced an elite, and only a hundred of them produced more than 10. These highly concentrated origins mask the statistical relationships that we observed at the departmental level. To ensure that socio-economic variables are meaningful along elite production, we must therefore compare like with like. Hence, we begin by analysing the first quantile of cities in terms of our demographic index.
+At the city scale, analysing 34,868 French cities at once proves to be challenging: they share highly different socio-economic situations, and uneven elite production. There is a huge number of small municipalities that have no secondary schools, no preparatory classes, and few managers and intellectual professions. In fact, only 2,232 cities produced an elite, and only a hundred of them produced more than 10. These highly concentrated origins mask the statistical relationships that we observed at the departmental level. To ensure that socio-economic variables are meaningful along elite production, we must therefore compare like with like. Hence, we begin by analysing the first decile of cities in terms of our demographic index.
 
-For this Q1 set of 3,468 cities  **[Appendix 3]**, we use our demographic exposure index, the rate of tertiary employment, the number of high schools (general path), and the number of preparatory classes. We obtain a 0.619 R-squared, with meaningful variables ($***$ and $*$). The coefficient of demographic exposure is only 0.43, that of tertiary is 0.08, that of high schools is 0.26 and that of preparatory classes is 0.18. Overperforming cities **[Figure 16]** include Boulogne-Billancourt (87 observed, 10.6 expected) and Neuilly-sur-Seine (105 observed, 13.3 expected). We observed highly similar results when using the *Paris merged* dataset. 
+For this D1 set of 3,468 cities  **[Appendix 3]**, we use our demographic exposure index, the rate of tertiary employment, the number of high schools (general path), and the number of preparatory classes. We obtain a 0.619 R-squared, with meaningful variables ($***$ and $*$). The coefficient of demographic exposure is only 0.43, that of tertiary is 0.08, that of high schools is 0.26 and that of preparatory classes is 0.18. Overperforming cities **[Figure 16]** include Boulogne-Billancourt (87 observed, 10.6 expected) and Neuilly-sur-Seine (105 observed, 13.3 expected). We observed highly similar results when using the *Paris merged* dataset. 
 
 **Figure 16: Departmental plot of observed values, global cohort**
 <p align="center">

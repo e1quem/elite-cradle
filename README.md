@@ -109,7 +109,7 @@ To move beyond a purely descriptive and visual analysis, we use socio-economic d
 Those variables are then used in log-linear regressions, modeling the observed count of personalities by place of birth at each geographical scale. We only build a model on the global aggregate, to ensure high sample sizes. Demographic index remains the shared initial variable among all models. At the regional level, we only use the count of secondary schools per 10k inhabitants and the share of managers in the population (Table 1) to match the small sample size (17 entities). We obtain a high R² (0.979) and significant coefficients, but cannot prove homoscedasticity.
 
 **Table 1: Multivariate regression results, regional scale**
-```
+<pre style="font-family: 'Menlo', monospace;">
 ==============================================================================
 Dep. Variable:                 global   R-squared:                       0.979
 Model:                            OLS   Adj. R-squared:                  0.975
@@ -126,12 +126,12 @@ TCRD_secondary_10k    -1.4838      0.534     -2.781      0.016      -2.636      
 manager_share          0.6906      0.236      2.926      0.012       0.181       1.200
 ========================================================================================
 Breusch-Pagan:    LM statistic: 6.4741    p-value: 0.09069
-```
+</pre>
 
 At the department scale, data availability made us not consider Guyane and Guadeloupe, explaining the 98 department sample. We use the share of income from assets in the total income (a proxy of wealth and diversified income), the rate of preparatory school students per ten thousand inhabitants, and the general poverty rate (Table 2). Our model obtains a high R² (0.862), significant coefficients and shows no heteroscedasticity. The positive coefficient of the poverty rate is paradoxical: it implies that the higher the rate of poverty of a department is, the higher the count of individuals is. This could nevertheless arise from this metric being a proxy of urbanization, since areas of wealth production (Paris, Lyon) are also those that attract or create high levels of poverty, leading to a certain degree of social polarisation.
 
 **Table 2: Multivariate regression results, departmental scale**
-```                         
+<pre style="font-family: 'Menlo', monospace; font-size: 10px; line-height: 1.3; background: transparent">
 ==============================================================================
 Dep. Variable:                 global   R-squared:                       0.862
 Model:                            OLS   Adj. R-squared:                  0.857
@@ -149,12 +149,12 @@ prepa_rate_10k           0.1438      0.030      4.775      0.000       0.084    
 poverty_rate             0.3955      0.122      3.244      0.002       0.153       0.638
 ========================================================================================
 Breusch-Pagan :     LM statistic: 4.3151    p-value: 0.365
-```
+</pre>
 
 At the city scale, we previously mentioned that 32,647 out of 34,878 municipalities produced no individuals: our dataset is dominated by zeros, and a simple multivariate regression would violate OLS assumptions. We hence use a negative binomial regression (NB2), a model particularly suited for highly dispersed count data such as ours, that can accomodate the large number of zero observations. Despite the large sample size, BIC and AIC selection led us towards choosing a parsimonious and simple model: we use the count of high schools, the count of preparatory schools per 100,000 inhabitants, and the count of higher education and research establishment per 100,000 inhabitants (Table 3). Those variables are mostly linked to education because those tackling economic aspects (revenue, poverty) were available for only five thousand cities. The dispersion parameter of the model ($\alpha = 0.429$) supports the choice of the negative binomial as it underlines that the amount of individuals varies much more between cities than what a basic count model would allow. Here, the demographic index is the strongest driver, and the presence of educational institutions brings a modest and significant explanatory power when city size is already accounted for. The same model is used for cities when all Parisian arrondissements are merged as "Paris", and results are similar. 
 
 **Table 3: Negative binomial regression results, city scale**
-```              
+<pre style="font-family: 'Courier New', Courier, monospace;">
 ==============================================================================
 Dep. Variable:                 global   No. Observations:                34878
 Model:               NegativeBinomial   Df Residuals:                    34873
@@ -171,12 +171,12 @@ prepa_schools_100k         0.1029      0.048      2.146      0.032       0.009  
 education_schools_100k     0.1280      0.024      5.294      0.000       0.081       0.175
 alpha                      0.4289      0.040     10.807      0.000       0.351       0.507
 ==========================================================================================
-```
+</pre>
 
 Finally, for the 20 Paris arrondissement, we only consider the demographic index and a proxy of wealth given by the share of unemployment subsidies in income, in a normal OLS regression (Table 4). We obtain a high R² (0.719) and significant p-values, with a negative coefficient for the unemployment proxy: the more unemployed people, the fewer individuals we count at the arrondissement level, which is opposite to the effect observed at the department level.
 
 **Table 4: Multivariate regression results, arrondissement scale**
-```                           
+<pre style="font-family: 'Courier New', Courier, monospace;">
 ==============================================================================
 Dep. Variable:                 global   R-squared:                       0.719
 Model:                            OLS   Adj. R-squared:                  0.686
@@ -192,7 +192,7 @@ demo_index                     1.6058      0.267      6.004      0.000       1.0
 unemployment_revenue_share    -2.5053      0.549     -4.560      0.000      -3.664      -1.346
 ==============================================================================================
 Breusch-Pagan:     LM statistic: 2.8211     p-value: 0.244
-```
+</pre>
 
 We can now compare the values our model predict against those observed in our dataset. Such parity plots are highly informative with larger sample sizes, as they allow us to visualize the idiosyncrasies in residuals that our model fails to identify. We here use log-scaling, as absolute amounts would blur the results. At the departmental scale (<a href="#figure-3">Figure 3</a>), the most striking overperformer is the Hauts-de-Seine department: even when our models account for wealth and educational proxies, the affluent area west of Paris stands out. It hows the largest positive deviation from model prediction, with 306 observed individuals against 143.4 predicted, a 162.6 individuals difference (+113%) that no other positive outliers match (other observed/predicted differences range from +8.8 to +21.3 individuals). Negative outliers include Ardèche, Orne, Aube and Moselle, most being rather isolated parts of the territory. It is interesting to note that Seine-Saint-Denis, the Eastern neighbor of Hauts-de-Seine, is part of the underperformers: 87.3 individuals expected, 65 observed.
 

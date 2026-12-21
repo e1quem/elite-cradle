@@ -2,8 +2,7 @@
 
 ## Abstract
 
-
-This project scrapes and analyses the places of birth of prominent political, corporate and academic figures of the French Fifth Republic. Our approach cross-references a web-scraped database of 6,500 individuals' places of birth with demographic and socio-economic factors. At the city scale, our regressions on elite birth counts highlight classic outliers such as Neuilly-sur-Seine and Boulogne-Billancourt. These well-known phenomena surface clearly despite the messy nature of the data used.
+This project scrapes and analyses the places of birth of prominent political, corporate and academic figures of the French Fifth Republic. Our approach cross-references a web-scraped database of 6,500 individuals' places of birth with demographic and socio-economic factors. At the city scale, our regressions on elite birth counts highlight classic outliers such as Neuilly-sur-Seine and Boulogne-Billancourt. These well-known phenomena surface clearly despite the messy nature of a dataset subject to Wikipedia selection and notability biases.
 
 
 ## Introduction

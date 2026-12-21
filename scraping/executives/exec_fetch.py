@@ -1,22 +1,15 @@
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import quote
-from bs4 import BeautifulSoup
 import utils as utils
 from pathlib import Path
 import pandas as pd
-import unicodedata
-import requests
-import socket
-import re
 
 # Network config
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 
 keywords = ["homme d'affaires", "femme d'affaires", "ingénieur", "actionnaire", "administrateur", "entreprise", "gouvernement", "banque", "finance", "directeur", "directrice", "CAC40"]
 suffixes = ["", "_(personnalité_publique)", "_(chevalier_de_la_Légion_d'honneur)", "_(PDG)", "_(dirigeant)", "_(homme_d'affaire)", "_(femme_d'affaire)", "_(entrepreneur)"]
 
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 
 def process(index, name, dob):
     try:

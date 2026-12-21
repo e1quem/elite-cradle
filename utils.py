@@ -1,33 +1,10 @@
-from concurrent.futures import ThreadPoolExecutor, as_completed
 from urllib.parse import quote
 from bs4 import BeautifulSoup
 import pandas as pd
 import unicodedata
 import requests
-import socket
-import time
 import re
 
-#CATEGORY_COLORS = {
-#    'parliament': '#d43d4f',
-#    'senat': '#f99355',
-#    'minister': '#fee695',
-#    'executive': '#ebf7a0',
-#    'scholar': '#8fd2a4',
-#    'president': '#3387bc',
-#}
-
-# Brook 1
-#CATEGORY_COLORS = {
-#    'parliament': '#92a0c5',
-#    'senat': '#df3c3a',
-#    'minister': '#d8bb02',
-#    'executive': '#e08f2e',
-#    'scholar': '#babfb4',
-#    'president': '#767877',
-#}
-
-# Brook 2
 CATEGORY_COLORS = {
     'parliament': '#e78114', 
     'senat': '#d8bb02',
@@ -94,34 +71,11 @@ def is_in_france(city_url):
         pass
     return True
 
-def search_wikipedia(name, headers):
-    # Uses wikipedia search API to find existing pages
-    params = {
-        "action": "query",
-        "list": "search",
-        "srsearch": name,
-        "format": "json",
-        "srlimit": 3,
-        "srprop": "",
-    }
-    try:
-        resp = requests.get("https://fr.wikipedia.org/w/api.php", params=params, headers=headers, timeout=5)
-        if resp.status_code == 200:
-            data = resp.json()
-            hits = data.get("query", {}).get("search", [])
-            if hits:
-                return hits[0].get("title")
-    except:
-        pass
-    return None
-    
 def get_wikipedia_soup(name, headers, suffixes, keywords):
     # Finding URL variations to obtain the correct page
     # Cleaning: "Pierre, Guy Coulon" becomes "Pierre_Guy_Coulon"
     clean_name = name.replace(',', '').strip()
     base_formatted = clean_name.replace(' ', '_')
-
-    search_title = search_wikipedia(clean_name, headers)
 
     variations = []
     
@@ -310,68 +264,6 @@ def extract_dob(soup):
                     return int(match.group(1))
 
     return None
-
-#def extract_pob(soup):
-#    infobox = soup.find("table", {"class": "infobox"})
-#    
-#    # 1. Infobox
-#    if infobox:
-#        for row in infobox.find_all("tr"):
-#
-#            # Searching for "Lieu de Naissance"
-#            if "lieu de naissance" in row.get_text().lower():
-#                td = row.find("td")
-#                if td:
-#                    # Paris : arr. logic
-#                    if "paris" in td.get_text().lower():
-#                        return extract_arrondissement(soup)
-#                    # Check if it's french or foreign
-#                    link = td.find("a", href=True)
-#                    if link:
-#                        if not is_in_france(link['href']): return "foreign"
-#                        city = link.get_text()
-#                    else:
-#                        city = td.get_text(separator=" ").split('(')[0].split('[')[0]
-#                    return city.strip()
-#
-#    # 2. Categories
-#    cats = soup.find("div", {"id": "mw-normal-catlinks"})
-#    if cats:
-#        # Looking for "Naissance à ..." category
-#        cat_link = cats.find("a", string=re.compile(r"Naissance à .+"))
-#        if cat_link:
-#            cat_text = cat_link.get_text()
-#            
-#            # Simple check for Paris in categories
-#            if "paris" in cat_text.lower():
-#                return extract_arrondissement(soup)
-#                
-#            if not is_in_france(cat_link['href']): 
-#                return "foreign"
-#                
-#            return cat_text.replace("Naissance à ", "").strip()
-#
-#    # 3. Intro paragraph
-#    content = soup.find("div", {"class": "mw-parser-output"})
-#    if content:
-#        p = content.find("p", recursive=False)
-#        if p:
-#            p_text = p.get_text()
-#            # Regex captures the city name after "à"
-#            match = re.search(r"n[ée]e?\s+(?:le\s+[^à]{1,30}?\s+)?à\s+([A-Z][\w\s\-]{1,20})", p_text)
-#            if match:
-#                city_name = match.group(1).strip()
-#
-#                # Simple Paris check for the intro
-#                if "paris" in city_name.lower():
-#                    return extract_arrondissement(soup)
-#                link = p.find("a", string=re.compile(re.escape(city_name)))
-#                if link and not is_in_france(link['href']): 
-#                    return "foreign"
-#                
-#                return city_name
-#
-#    return "Unknown"
 
 def extract_pob(soup):
     # 1. Categories

@@ -4,15 +4,12 @@ from selenium.webdriver.common.by import By
 import undetected_chromedriver as uc
 from bs4 import BeautifulSoup
 from pathlib import Path
-import utils as utils
 import pandas as pd
-import requests
 import random
-import socket
 import time
 
 # Network config
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 
 def format_name(name):
     # Deleting parenthesis

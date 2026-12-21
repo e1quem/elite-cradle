@@ -1,4 +1,4 @@
-dept;dept_num;poverty_rate;median;colleges;lycees_pro;lycees_gt;second_degre;cadres_and_pro;activity_rate;tertiaire
+dept;dept_num;poverty_rate;median;colleges;lycees_pro;HS_count;second_degre;manager_share;activity_rate;tertiaire
 Ain;1;10.8;24810;68;9;18;96;7.9;79;70.1
 Aisne;2;18.8;20920;72;17;23;113;3.9;73.4;74.8
 Allier;3;16.2;21500;45;6;16;67;4.4;74;72.6

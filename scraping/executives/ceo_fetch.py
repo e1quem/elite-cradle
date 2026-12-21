@@ -8,7 +8,7 @@ import requests
 # Network config
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 DOMAIN = "https://fr.wikipedia.org"
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 
 def get_category_links(start_url):
     persons = []

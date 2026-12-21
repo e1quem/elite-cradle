@@ -1,18 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import quote
-from bs4 import BeautifulSoup
 from pathlib import Path
 import utils as utils
 import pandas as pd
-import unicodedata
-import requests
-import socket
-import re
 
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 # Network config
 
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'}
 
 keywords = ["minister", "politique", "gouvernement", "femme politique", "homme politique"]

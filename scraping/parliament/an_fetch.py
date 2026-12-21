@@ -7,7 +7,7 @@ import requests
 import time
 import re
 
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 
 # Solving connection issues for wikipedia
 

@@ -3,11 +3,10 @@ import utils as utils
 from pathlib import Path
 import pandas as pd
 import requests
-import socket
 import time
 import re
 
-base_path = Path("~/EliteCradle").expanduser()
+base_path = Path("~/elite-cradle").expanduser()
 
 # Network config
 

@@ -227,6 +227,12 @@ def export_level_charts(levels):
         row_labels.append(f"{scale_labels.get(level_name, display_name)} (n={len(df):,})")
 
     fig.tight_layout(rect=[0, 0, 1, 0.94], h_pad=5.0)
+    top_header_y = axes[0, 0].get_position().y1 + 0.037
+    top_gap = 0.018
+    for ax in axes.flat:
+        pos = ax.get_position()
+        ax.set_position([pos.x0, pos.y0 - top_gap, pos.width, pos.height])
+
     # Laisse de la place pour les en-têtes de la ligne E
     for ax in axes[-1]:
         pos = ax.get_position()
@@ -236,7 +242,7 @@ def export_level_charts(levels):
     fig.legend(
         handles, legend_labels,
         loc='upper right',
-        bbox_to_anchor=(0.995, 0.945),
+        bbox_to_anchor=(0.995, 0.945 - top_gap),
         ncol=len(legend_labels),
         frameon=False,
         handlelength = 0.8, # largeur des rectangles
@@ -269,7 +275,7 @@ def export_level_charts(levels):
             fontsize=20, fontweight='bold', fontfamily='Arial', color='#222222',
         )
         if row == 0:
-            add_column_headers(levels[0][0], row, y + 0.024)
+            add_column_headers(levels[0][0], row, top_header_y)
         if row == len(levels) - 1:
             add_column_headers(levels[-1][0], row, y + 0.024)
 
